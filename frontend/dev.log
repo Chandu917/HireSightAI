@@ -1,0 +1,82 @@
+
+> hiresight-ai-frontend@0.0.0 dev
+> vite --host 127.0.0.1
+
+
+  VITE v5.4.21  ready in 172 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+  ➜  press h + enter to show help
+4:06:43 PM [vite] hmr update /src/index.css
+4:07:18 PM [vite] hmr update /src/components/Navbar.tsx
+4:07:56 PM [vite] hmr update /src/components/Sidebar.tsx
+4:08:42 PM [vite] hmr update /src/components/SettingsPage.tsx
+4:09:26 PM [vite] hmr update /src/components/ProfilePage.tsx
+4:09:26 PM [vite] Internal server error: /Users/gangachandu/Desktop/HireSightAI/frontend/src/components/ProfilePage.tsx: Unexpected token (177:4)
+
+  175 |         </form>
+  176 |     </div>
+> 177 |     );
+      |     ^
+  178 | };
+  179 |
+  Plugin: vite:react-babel
+  File: /Users/gangachandu/Desktop/HireSightAI/frontend/src/components/ProfilePage.tsx:177:4
+  175|          </form>
+  176|      </div>
+  177|      );
+     |      ^
+  178|  };
+  179|  
+      at constructor (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:365:19)
+      at TypeScriptParserMixin.raise (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:6599:19)
+      at TypeScriptParserMixin.unexpected (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:6619:16)
+      at TypeScriptParserMixin.parseExprAtom (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:11442:22)
+      at TypeScriptParserMixin.parseExprAtom (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:4764:20)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:11081:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:11066:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:11046:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:9837:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10899:61)
+      at TypeScriptParserMixin.parseExprOps (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10904:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10881:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10831:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:9786:20)
+      at TypeScriptParserMixin.parseExpressionBase (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10784:23)
+      at /Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10780:39
+      at TypeScriptParserMixin.allowInAnd (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:12421:16)
+      at TypeScriptParserMixin.parseExpression (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10780:17)
+      at TypeScriptParserMixin.parseStatementContent (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:12895:23)
+      at TypeScriptParserMixin.parseStatementContent (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:9508:18)
+      at TypeScriptParserMixin.parseStatementLike (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:12767:17)
+      at TypeScriptParserMixin.parseStatementListItem (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:12747:17)
+      at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:13316:61)
+      at TypeScriptParserMixin.parseBlockBody (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:13309:10)
+      at TypeScriptParserMixin.parseBlock (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:13297:10)
+      at TypeScriptParserMixin.parseFunctionBody (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:12100:24)
+      at TypeScriptParserMixin.parseArrowExpression (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:12075:10)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:11687:12)
+      at TypeScriptParserMixin.parseExprAtom (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:11331:23)
+      at TypeScriptParserMixin.parseExprAtom (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:4764:20)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:11081:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:11066:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:11046:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:9837:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10899:61)
+      at TypeScriptParserMixin.parseExprOps (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10904:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10881:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10831:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:9786:20)
+      at /Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10800:39
+      at TypeScriptParserMixin.allowInAnd (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:12421:16)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:10800:17)
+      at TypeScriptParserMixin.parseVar (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:13384:91)
+      at TypeScriptParserMixin.parseVarStatement (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:13230:10)
+      at TypeScriptParserMixin.parseVarStatement (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:9408:31)
+      at TypeScriptParserMixin.parseStatementContent (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:12851:23)
+      at TypeScriptParserMixin.parseStatementContent (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:9508:18)
+      at TypeScriptParserMixin.parseStatementLike (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:12767:17)
+      at TypeScriptParserMixin.parseStatementListItem (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:12747:17)
+      at TypeScriptParserMixin.parseExportDeclaration (/Users/gangachandu/Desktop/HireSightAI/frontend/node_modules/@babel/parser/lib/index.js:13934:17)
+4:10:18 PM [vite] hmr update /src/components/ProfilePage.tsx
+4:13:04 PM [vite] hmr update /src/components/Dashboard.tsx
