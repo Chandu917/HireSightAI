@@ -29,8 +29,21 @@ export async function demoSignup(email: string, password: string, fullName: stri
 export async function demoLogin(email: string, password: string) {
     const e = email.trim().toLowerCase();
     const acct = load().find(a => a.email === e);
-    if (!acct) throw new Error('No demo account for this email in this browser — create one first (Sign Up).');
-    if ((await hash(acct.salt, password)) !== acct.hash) throw new Error('Incorrect email or password.');
+    // First time in this browser/origin: create the demo workspace account
+    // instead of dead-ending with "Authentication failed". Accounts are
+    // per-origin, so a new preview URL has no account until this runs.
+    if (!acct) return demoSignup(e, password, '');
+    if ((await hash(acct.salt, password)) !== acct.hash) throw new Error('Incorrect password for this demo account. Use "Reset demo password" below if you forgot it.');
+    return { email: acct.email, full_name: acct.full_name };
+}
+
+export async function demoResetPassword(email: string, next: string) {
+    const e = email.trim().toLowerCase();
+    const accounts = load();
+    const acct = accounts.find(a => a.email === e);
+    if (!acct) return demoSignup(e, next, '');
+    acct.hash = await hash(acct.salt, next);
+    save(accounts);
     return { email: acct.email, full_name: acct.full_name };
 }
 

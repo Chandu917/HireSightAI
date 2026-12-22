@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Eye, EyeOff, Lock, Mail, Zap, ArrowRight, Shield, User } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import api, { apiConfigured } from '../api/client'
-import { demoLogin, demoSignup } from '../api/localAuth'
+import { demoLogin, demoSignup, demoResetPassword } from '../api/localAuth'
 
 // ── Floating recruitment particles in background ──────────────────────────────
 const FLOATERS = [
@@ -373,7 +373,7 @@ export function AuthPage() {
 
                         {isLogin && (
                             <div style={{ textAlign: 'right', marginTop: -12, marginBottom: 20 }}>
-                                <a href="#" style={{ fontSize: 12, color: '#C6A66B', textDecoration: 'none', fontWeight: 500 }}
+                                <a href="#" onClick={e => { e.preventDefault(); setError('Demo workspace: type a new password above, sign in, then use "Reset demo password & sign in".'); }} style={{ fontSize: 12, color: '#C6A66B', textDecoration: 'none', fontWeight: 500 }}
                                     onMouseEnter={e => (e.currentTarget.style.opacity = '0.75')}
                                     onMouseLeave={e => (e.currentTarget.style.opacity = '1')}>
                                     Forgot password?
@@ -391,10 +391,17 @@ export function AuthPage() {
 
                         {/* Error */}
                         {error && (
-                            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                                style={{ color: '#F87171', fontSize: 13, marginBottom: 14, textAlign: 'center' }}>
-                                {error}
-                            </motion.p>
+                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                                style={{ marginBottom: 14, textAlign: 'center' }}>
+                                <p style={{ color: '#F87171', fontSize: 13 }}>{error}</p>
+                                {!apiConfigured && isLogin && email && password && (
+                                    <button type="button"
+                                        onClick={async () => { const user = await demoResetPassword(email, password); login('demo-local', user); }}
+                                        style={{ marginTop: 8, background: 'none', border: '1px solid rgba(198,166,107,0.5)', borderRadius: 9999, padding: '6px 14px', color: '#C6A66B', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12 }}>
+                                        Reset demo password &amp; sign in
+                                    </button>
+                                )}
+                            </motion.div>
                         )}
 
                         {/* Submit */}
@@ -440,7 +447,7 @@ export function AuthPage() {
                 {!apiConfigured && (
                     <p style={{ marginTop: 16, textAlign: 'center', fontSize: 12, color: '#C6A66B', lineHeight: 1.5 }}>
                         Demo workspace: account is saved in this browser only.
-                        No confirmation email — sign up and you are in immediately.
+                        No confirmation email — sign in or sign up and you are in immediately. You stay signed in across refresh and tabs.
                     </p>
                 )}
 

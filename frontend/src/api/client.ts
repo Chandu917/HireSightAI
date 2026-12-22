@@ -27,7 +27,7 @@ api.interceptors.response.use(
         if (error.response?.status === 401 && !url.includes('/auth/')) {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
-            window.location.reload();
+            window.dispatchEvent(new Event('hs-auth-cleared'));
         }
         return Promise.reject(error);
     }

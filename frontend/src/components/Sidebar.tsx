@@ -78,7 +78,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
         <aside className="bl-sidebar w-64 h-full flex flex-col pt-6 pb-4 shrink-0">
             {/* Logo Header */}
             <div className="px-6 flex items-center gap-3 mb-8">
-                <div className="bl-logo" aria-hidden="true"><span>H</span><i /></div>
                 <span className="leading-none"><span className="block text-xl font-bold text-[#F2F2F0] tracking-tight">HireSight <em className="not-italic text-[#C6A66B]">AI</em></span><span className="block text-[9px] tracking-[0.28em] text-[#8B909C] mt-1">BLACKLABEL</span></span>
             </div>
 
