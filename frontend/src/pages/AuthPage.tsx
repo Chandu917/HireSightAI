@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Eye, EyeOff, Lock, Mail, Zap, ArrowRight, Shield, User } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import api from '../api/client'
+import api, { apiConfigured } from '../api/client'
+import { demoLogin, demoSignup } from '../api/localAuth'
 
 // ── Floating recruitment particles in background ──────────────────────────────
 const FLOATERS = [
@@ -92,30 +93,45 @@ export function AuthPage() {
         setSuccessMsg(null)
 
         try {
-            if (isLogin) {
-                // Login uses OAuth2PasswordRequestForm → must send as form-encoded
+            if (!apiConfigured) {
+                // No backend deployed/configured: clear local demo access.
+                // No email confirmation exists in this mode — signup gives
+                // immediate access, login verifies the same browser account.
+                const user = isLogin
+                    ? await demoLogin(email, password)
+                    : await demoSignup(email, password, fullName)
+                login('demo-local', user)
+                return
+            }
+            const doLogin = async () => {
                 const formData = new URLSearchParams()
-                formData.append('username', email)
+                formData.append('username', email.trim().toLowerCase())
                 formData.append('password', password)
                 const res = await api.post('/auth/login', formData, {
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
                 })
-                login(res.data.access_token, { email })
+                login(res.data.access_token, { email: email.trim().toLowerCase(), full_name: fullName || undefined })
+            }
+            if (isLogin) {
+                await doLogin()
             } else {
-                // Signup uses JSON
                 await api.post('/auth/signup', {
-                    email,
+                    email: email.trim().toLowerCase(),
                     password,
                     full_name: fullName || email.split('@')[0]
                 })
-                setSuccessMsg('Account created! Please sign in.')
-                setIsLogin(true)
-                setEmail('')
-                setPassword('')
-                setFullName('')
+                // Backend sends no confirmation email — sign in immediately
+                // instead of leaving the new account with no access.
+                await doLogin()
             }
         } catch (err: any) {
-            setError(err.response?.data?.detail || 'Authentication failed. Please try again.')
+            setError(
+                err.response?.data?.detail ||
+                (err.code === 'ERR_NETWORK' || !err.response && err.request
+                    ? 'Cannot reach the HireSight server. Please try again shortly.'
+                    : err.message) ||
+                'Authentication failed. Please try again.'
+            )
         } finally {
             setLoading(false)
         }
@@ -420,6 +436,13 @@ export function AuthPage() {
                         {isLogin ? 'Create one' : 'Sign in'}
                     </button>
                 </p>
+
+                {!apiConfigured && (
+                    <p style={{ marginTop: 16, textAlign: 'center', fontSize: 12, color: '#C6A66B', lineHeight: 1.5 }}>
+                        Demo workspace: account is saved in this browser only.
+                        No confirmation email — sign up and you are in immediately.
+                    </p>
+                )}
 
                 {/* Security note */}
                 <p style={{ marginTop: 20, textAlign: 'center', fontSize: 11, color: '#334155', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 5 }}>
