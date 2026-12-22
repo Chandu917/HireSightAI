@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar, LineChart, Line, XAxis, Tooltip } from 'recharts';
-import { CheckCircle2, AlertTriangle, ShieldCheck, Database, Cpu, Activity, Server, Zap, Loader } from 'lucide-react';
+import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar } from 'recharts';
+import { Server, Zap, Loader } from 'lucide-react';
 import api, { isDemoMode } from '../../api/client';
 import { loadDemoScans } from '../../api/demoScans';
-import { toastBus } from '../Toast';
 
 
 export const IntelligenceMatrix = () => {
     const [scan, setScan] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const [chartReady, setChartReady] = useState(false);
+    // Mount the chart after first paint so the sidebar click stays fast (INP).
+    useEffect(() => { const id = requestAnimationFrame(() => setChartReady(true)); return () => cancelAnimationFrame(id); }, []);
 
     useEffect(() => {
         const fetchScan = async () => {
@@ -54,14 +56,13 @@ export const IntelligenceMatrix = () => {
 
                     <div className="w-full h-64 mb-6 relative">
                         {/* Radar Chart Glow */}
-                        <div className="absolute inset-0 bg-[#7796C9]/20 blur-[50px] rounded-full pointer-events-none" />
-                        <ResponsiveContainer width="100%" height="100%">
+                        {chartReady && <ResponsiveContainer width="100%" height="100%">
                             <RadarChart cx="50%" cy="50%" outerRadius="70%" data={radarData}>
                                 <PolarGrid stroke="rgba(198,166,107,0.3)" />
                                 <PolarAngleAxis dataKey="subject" tick={{ fill: '#94a3b8', fontSize: 10 }} />
-                                <Radar name="Skills" dataKey="A" stroke="#7796C9" strokeWidth={2} fill="#7796C9" fillOpacity={0.4} />
+                                <Radar name="Skills" dataKey="A" stroke="#7796C9" strokeWidth={2} fill="#7796C9" fillOpacity={0.4} isAnimationActive={false} />
                             </RadarChart>
-                        </ResponsiveContainer>
+                        </ResponsiveContainer>}
                     </div>
 
                     {/* Stats Strip */}
@@ -85,7 +86,7 @@ export const IntelligenceMatrix = () => {
 
                         {/* Active ring indicator */}
                         <svg className="absolute inset-0 w-full h-full transform -rotate-90">
-                            <circle cx="128" cy="128" r="116" stroke="#7796C9" strokeWidth="12" fill="none" strokeDasharray="728.8" strokeDashoffset={loading ? 728.8 : strokeDashoffset} strokeLinecap="round" className="drop-shadow-[0_0_15px_rgba(198,166,107,1)] transition-all duration-1000 ease-out" />
+                            <circle cx="128" cy="128" r="116" stroke="#7796C9" strokeWidth="12" fill="none" strokeDasharray="728.8" strokeDashoffset={loading ? 728.8 : strokeDashoffset} strokeLinecap="round" />
                         </svg>
 
                         {/* Particles/Stars effect (static CSS representation) */}

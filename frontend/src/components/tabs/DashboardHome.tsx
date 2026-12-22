@@ -85,7 +85,7 @@ export const DashboardHome = () => {
                                         <stop offset="95%" stopColor="#5AC8A5" stopOpacity={0} />
                                     </linearGradient>
                                 </defs>
-                                <Area type="monotone" dataKey="val" stroke="#5AC8A5" fill="url(#matchGrad)" strokeWidth={2} />
+                                <Area isAnimationActive={false} type="monotone" dataKey="val" stroke="#5AC8A5" fill="url(#matchGrad)" strokeWidth={2} />
                             </AreaChart>
                         </ResponsiveContainer>
                     </div>
@@ -101,7 +101,7 @@ export const DashboardHome = () => {
                                 <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 10 }} domain={[0, 100]} />
                                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 10 }} />
                                 <Tooltip cursor={{ fill: 'rgba(255,255,255,0.05)' }} contentStyle={{ background: '#090A0D', border: '1px solid rgba(198,166,107,0.2)' }} />
-                                <Bar dataKey="val1" fill="#7796C9" radius={[4, 4, 0, 0]} />
+                                <Bar isAnimationActive={false} dataKey="val1" fill="#7796C9" radius={[4, 4, 0, 0]} />
                             </BarChart>
                         </ResponsiveContainer>
                     </div>

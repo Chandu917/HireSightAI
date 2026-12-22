@@ -20,7 +20,7 @@ const SmallLineGraph = ({ color = '#7796C9', score = 50 }) => {
                             <stop offset="95%" stopColor={color} stopOpacity={0} />
                         </linearGradient>
                     </defs>
-                    <Area type="monotone" dataKey="val" stroke={color} strokeWidth={2} fill={`url(#grad-${color})`} />
+                    <Area isAnimationActive={false} type="monotone" dataKey="val" stroke={color} strokeWidth={2} fill={`url(#grad-${color})`} />
                 </AreaChart>
             </ResponsiveContainer>
         </div>

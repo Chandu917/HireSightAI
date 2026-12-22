@@ -1,37 +1,27 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { Suspense, lazy } from 'react';
 
-// We will create these next
-import { DashboardHome } from './tabs/DashboardHome';
-import { ResumeStudio } from './tabs/ResumeStudio';
-import { AtsAnalysis } from './tabs/AtsAnalysis';
-import { IntelligenceMatrix } from './tabs/IntelligenceMatrix';
-import { StructuralOptimization } from './tabs/StructuralOptimization';
-import { ActivityLog } from './tabs/ActivityLog';
-import { CareerChat } from './tabs/CareerChat';
+// Lazy-load each tab so a sidebar click only parses/renders that tab
+// (recharts etc. stay out of the initial bundle) — keeps INP low.
+const DashboardHome = lazy(() => import('./tabs/DashboardHome').then(m => ({ default: m.DashboardHome })));
+const ResumeStudio = lazy(() => import('./tabs/ResumeStudio').then(m => ({ default: m.ResumeStudio })));
+const AtsAnalysis = lazy(() => import('./tabs/AtsAnalysis').then(m => ({ default: m.AtsAnalysis })));
+const IntelligenceMatrix = lazy(() => import('./tabs/IntelligenceMatrix').then(m => ({ default: m.IntelligenceMatrix })));
+const StructuralOptimization = lazy(() => import('./tabs/StructuralOptimization').then(m => ({ default: m.StructuralOptimization })));
+const ActivityLog = lazy(() => import('./tabs/ActivityLog').then(m => ({ default: m.ActivityLog })));
+const CareerChat = lazy(() => import('./tabs/CareerChat').then(m => ({ default: m.CareerChat })));
 
-interface DashboardProps {
-    activeTab: string;
-}
+interface DashboardProps { activeTab: string; }
 
 export const Dashboard: React.FC<DashboardProps> = ({ activeTab }) => {
-    // Basic route matching to sub components
     const renderComponent = () => {
         switch (activeTab) {
-            case 'dashboard':
-                return <DashboardHome />;
-            case 'overview': // Overview was Resume Studio
-                return <ResumeStudio />;
-            case 'ats-score':
-                return <AtsAnalysis />;
-            case 'insights':
-                return <IntelligenceMatrix />;
-            case 'ats-optimization':
-                return <StructuralOptimization />;
-            case 'scans':
-                return <ActivityLog />;
-            case 'chat':
-                return <CareerChat />;
+            case 'dashboard': return <DashboardHome />;
+            case 'overview': return <ResumeStudio />;
+            case 'ats-score': return <AtsAnalysis />;
+            case 'insights': return <IntelligenceMatrix />;
+            case 'ats-optimization': return <StructuralOptimization />;
+            case 'scans': return <ActivityLog />;
+            case 'chat': return <CareerChat />;
             default:
                 return (
                     <div className="flex h-full items-center justify-center text-gray-400">
@@ -43,21 +33,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ activeTab }) => {
                 );
         }
     };
-
     return (
         <div className="w-full h-full relative p-2 md:p-6 lg:p-8">
-            <AnimatePresence mode="wait">
-                <motion.div
-                    key={activeTab}
-                    initial={{ opacity: 0, scale: 0.98, filter: 'blur(10px)' }}
-                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, scale: 1.02, filter: 'blur(10px)' }}
-                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-full w-full"
-                >
-                    {renderComponent()}
-                </motion.div>
-            </AnimatePresence>
+            <Suspense fallback={<div className="p-6 text-sm text-gray-400">Loading…</div>}>
+                {renderComponent()}
+            </Suspense>
         </div>
     );
 };
