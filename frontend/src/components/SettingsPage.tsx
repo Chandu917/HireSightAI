@@ -78,7 +78,7 @@ export const SettingsPage: React.FC = () => {
                                 type={showCurrent ? 'text' : 'password'}
                                 value={currentPw}
                                 onChange={(e) => setCurrentPw(e.target.value)}
-                                className="w-full bg-[#0B1120] border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500/50 transition-all pr-12"
+                                className="w-full bg-[#15171D] border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500/50 transition-all pr-12"
                                 placeholder="Enter current password"
                             />
                             <button
@@ -98,7 +98,7 @@ export const SettingsPage: React.FC = () => {
                                 type={showNew ? 'text' : 'password'}
                                 value={newPw}
                                 onChange={(e) => setNewPw(e.target.value)}
-                                className="w-full bg-[#0B1120] border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500/50 transition-all pr-12"
+                                className="w-full bg-[#15171D] border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500/50 transition-all pr-12"
                                 placeholder="Min. 8 characters"
                             />
                             <button

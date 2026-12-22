@@ -75,10 +75,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
     const displayName = user?.full_name || user?.email?.split('@')[0] || 'User';
 
     return (
-        <aside className="w-64 h-full bg-[#030614]/80 backdrop-blur-xl border-r border-white/5 flex flex-col pt-6 pb-4">
+        <aside className="w-64 h-full bg-[#090A0D]/80 backdrop-blur-xl border-r border-white/5 flex flex-col pt-6 pb-4">
             {/* Logo Header */}
             <div className="px-6 flex items-center gap-3 mb-8">
-                <div className="text-[#0ea5e9]">
+                <div className="text-[#7796C9]">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                         <polyline points="2 17 12 22 22 17"></polyline>
@@ -103,7 +103,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
                                         key={id}
                                         onClick={() => setActiveTab(id)}
                                         className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 ${isActive
-                                                ? 'bg-[#0ea5e9]/10 text-[#0ea5e9] shadow-[inset_2px_0_0_0_#0ea5e9]'
+                                                ? 'bg-[#7796C9]/10 text-[#7796C9] shadow-[inset_2px_0_0_0_#7796C9]'
                                                 : 'text-gray-400 hover:text-white hover:bg-white/5'
                                             }`}
                                     >
@@ -120,12 +120,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
             {/* User Footer */}
             <div className="px-4 mt-auto pt-4 border-t border-white/5">
                 <div className="flex items-center gap-3 p-2 rounded-xl bg-white/5 border border-white/10">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0ea5e9] to-[#8b5cf6] flex items-center justify-center text-white font-bold shadow-[0_0_15px_rgba(14,165,233,0.3)]">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#7796C9] to-[#C6A66B] flex items-center justify-center text-white font-bold shadow-[0_0_15px_rgba(14,165,233,0.3)]">
                         {initials}
                     </div>
                     <div className="flex-1 min-w-0">
                         <div className="text-sm font-semibold text-white truncate">{displayName}</div>
-                        <div className="text-xs text-[#0ea5e9]">Pro Account</div>
+                        <div className="text-xs text-[#7796C9]">Pro Account</div>
                     </div>
                     <button onClick={handleLogout} className="p-2 text-gray-400 hover:text-white transition-colors" title="Sign Out">
                         <LogOut size={18} />

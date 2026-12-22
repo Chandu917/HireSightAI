@@ -57,13 +57,13 @@ export const DashboardHome = () => {
             </div>
 
             {/* Quick Navigation Area */}
-            <div className="glass-card p-6 rounded-xl flex-shrink-0 cursor-pointer hover:bg-white/5 transition-colors border border-[#0ea5e9]/30 shadow-[inset_0_0_20px_rgba(14,165,233,0.1)]" onClick={() => window.dispatchEvent(new CustomEvent('hs-navigate', { detail: 'overview' }))}>
+            <div className="glass-card p-6 rounded-xl flex-shrink-0 cursor-pointer hover:bg-white/5 transition-colors border border-[#7796C9]/30 shadow-[inset_0_0_20px_rgba(14,165,233,0.1)]" onClick={() => window.dispatchEvent(new CustomEvent('hs-navigate', { detail: 'overview' }))}>
                 <div className="flex items-center justify-between">
                     <div>
                         <h2 className="text-xl font-bold text-white mb-1">Ready for a new analysis?</h2>
                         <p className="text-sm text-gray-400">Head over to the Resume Studio to run a deep neural extraction against a new Job Description.</p>
                     </div>
-                    <button className="px-6 py-2 rounded-lg bg-[#0ea5e9] text-white font-bold shadow-[0_0_15px_rgba(14,165,233,0.5)]">
+                    <button className="px-6 py-2 rounded-lg bg-[#7796C9] text-white font-bold shadow-[0_0_15px_rgba(14,165,233,0.5)]">
                         Go to Resume Studio →
                     </button>
                 </div>
@@ -78,7 +78,7 @@ export const DashboardHome = () => {
                     <div className="relative w-32 h-32 mb-6 flex items-center justify-center">
                         <svg className="w-full h-full transform -rotate-90">
                             <circle cx="64" cy="64" r="56" stroke="rgba(14,165,233,0.1)" strokeWidth="8" fill="none" />
-                            <circle cx="64" cy="64" r="56" stroke="#0ea5e9" strokeWidth="8" fill="none" strokeDasharray={circumference} strokeDashoffset={strokeDashoffset} strokeLinecap="round" className="drop-shadow-[0_0_8px_rgba(14,165,233,0.8)] transition-all duration-1000" />
+                            <circle cx="64" cy="64" r="56" stroke="#7796C9" strokeWidth="8" fill="none" strokeDasharray={circumference} strokeDashoffset={strokeDashoffset} strokeLinecap="round" className="drop-shadow-[0_0_8px_rgba(14,165,233,0.8)] transition-all duration-1000" />
                         </svg>
                         <div className="absolute inset-0 flex items-center justify-center text-3xl font-bold text-white glow-text">{overallScore}%</div>
                     </div>
@@ -88,11 +88,11 @@ export const DashboardHome = () => {
                             <AreaChart data={matchData}>
                                 <defs>
                                     <linearGradient id="matchGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.3} />
-                                        <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0} />
+                                        <stop offset="5%" stopColor="#7796C9" stopOpacity={0.3} />
+                                        <stop offset="95%" stopColor="#7796C9" stopOpacity={0} />
                                     </linearGradient>
                                 </defs>
-                                <Area type="monotone" dataKey="val" stroke="#0ea5e9" fill="url(#matchGrad)" strokeWidth={2} />
+                                <Area type="monotone" dataKey="val" stroke="#7796C9" fill="url(#matchGrad)" strokeWidth={2} />
                             </AreaChart>
                         </ResponsiveContainer>
                     </div>
@@ -107,9 +107,9 @@ export const DashboardHome = () => {
                                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
                                 <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 10 }} domain={[0, 100]} />
                                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 10 }} />
-                                <Tooltip cursor={{ fill: 'rgba(255,255,255,0.05)' }} contentStyle={{ background: '#040814', border: '1px solid rgba(14,165,233,0.2)' }} />
-                                <Bar dataKey="val1" fill="#0ea5e9" radius={[4, 4, 0, 0]} />
-                                <Bar dataKey="val2" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+                                <Tooltip cursor={{ fill: 'rgba(255,255,255,0.05)' }} contentStyle={{ background: '#090A0D', border: '1px solid rgba(14,165,233,0.2)' }} />
+                                <Bar dataKey="val1" fill="#7796C9" radius={[4, 4, 0, 0]} />
+                                <Bar dataKey="val2" fill="#C6A66B" radius={[4, 4, 0, 0]} />
                                 <Bar dataKey="val3" fill="#cbd5e1" radius={[4, 4, 0, 0]} />
                             </BarChart>
                         </ResponsiveContainer>
@@ -124,17 +124,17 @@ export const DashboardHome = () => {
                             <AreaChart data={salaryData} margin={{ top: 20 }}>
                                 <defs>
                                     <linearGradient id="salaryGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.3} />
-                                        <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0} />
+                                        <stop offset="5%" stopColor="#7796C9" stopOpacity={0.3} />
+                                        <stop offset="95%" stopColor="#7796C9" stopOpacity={0} />
                                     </linearGradient>
                                 </defs>
                                 <XAxis dataKey="km" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 10 }} />
                                 <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 10 }} tickFormatter={(v) => `$${v}M`} />
-                                <Tooltip cursor={false} contentStyle={{ background: '#040814', border: '1px solid rgba(14,165,233,0.2)' }} />
-                                <Area type="monotone" dataKey="val" stroke="#0ea5e9" strokeWidth={3} fill="url(#salaryGrad)" activeDot={{ r: 6, fill: '#fff', stroke: '#0ea5e9', strokeWidth: 3 }} />
+                                <Tooltip cursor={false} contentStyle={{ background: '#090A0D', border: '1px solid rgba(14,165,233,0.2)' }} />
+                                <Area type="monotone" dataKey="val" stroke="#7796C9" strokeWidth={3} fill="url(#salaryGrad)" activeDot={{ r: 6, fill: '#fff', stroke: '#7796C9', strokeWidth: 3 }} />
                             </AreaChart>
                         </ResponsiveContainer>
-                        <div className="absolute top-[20%] right-[30%] bg-[#0a0f25]/80 border border-white/10 text-white text-xs px-2 py-1 rounded">
+                        <div className="absolute top-[20%] right-[30%] bg-[#15171D]/80 border border-white/10 text-white text-xs px-2 py-1 rounded">
                             <div className="text-gray-400 text-[10px]">High</div>
                             <div className="font-bold">$14.00K</div>
                         </div>
@@ -153,12 +153,12 @@ export const DashboardHome = () => {
                         {scans.map((scan: any, idx: number) => (
                             <div key={idx} className="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/10">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-10 h-10 rounded-full bg-[#0ea5e9]/10 flex items-center justify-center border border-[#0ea5e9]/30">
-                                        <Activity className="w-5 h-5 text-[#0ea5e9]" />
+                                    <div className="w-10 h-10 rounded-full bg-[#7796C9]/10 flex items-center justify-center border border-[#7796C9]/30">
+                                        <Activity className="w-5 h-5 text-[#7796C9]" />
                                     </div>
                                     <div>
                                         <div className="text-sm font-medium text-white mb-1">{scan.job_role || 'Candidate Evaluation'}</div>
-                                        <div className="text-xs text-[#0ea5e9] font-bold">Match: {scan.overall_score}%</div>
+                                        <div className="text-xs text-[#7796C9] font-bold">Match: {scan.overall_score}%</div>
                                     </div>
                                 </div>
                                 <div className="text-xs text-gray-500">

@@ -36,14 +36,14 @@ export const ResumeStudio = () => {
         <div className="flex items-center justify-center h-full w-full relative">
             {/* Massive Glowing Neon Bulb behind the card */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#6366f1]/20 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#0ea5e9]/20 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#7796C9]/20 rounded-full blur-[100px] pointer-events-none" />
 
             {/* Main Glass Card */}
             <motion.div
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="glass-card w-[800px] p-10 rounded-3xl relative z-10 border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col items-center backdrop-blur-3xl bg-[#030614]/60"
+                className="glass-card w-[800px] p-10 rounded-3xl relative z-10 border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col items-center backdrop-blur-3xl bg-[#090A0D]/60"
             >
                 {/* Header */}
                 <h1 className="text-4xl font-extrabold text-white mb-4 glow-text tracking-tight text-center">
@@ -56,8 +56,8 @@ export const ResumeStudio = () => {
                 {/* Split Content Area */}
                 <div className="flex gap-6 w-full mb-8 relative">
                     {/* Floating total scans badge - relative to the right edge */}
-                    <div className="absolute -right-32 top-1/2 -translate-y-1/2 glass-card rounded-2xl p-4 flex flex-col items-center justify-center w-28 h-28 border border-white/10 shadow-[0_0_30px_rgba(14,165,233,0.15)] bg-[#030614]/80">
-                        <div className="flex items-center justify-end w-full absolute top-3 right-3 text-[#0ea5e9]">
+                    <div className="absolute -right-32 top-1/2 -translate-y-1/2 glass-card rounded-2xl p-4 flex flex-col items-center justify-center w-28 h-28 border border-white/10 shadow-[0_0_30px_rgba(14,165,233,0.15)] bg-[#090A0D]/80">
+                        <div className="flex items-center justify-end w-full absolute top-3 right-3 text-[#7796C9]">
                             <ArrowUpRight className="w-4 h-4" />
                         </div>
                         <div className="text-3xl font-bold text-white glow-text mb-1">-</div>
@@ -65,7 +65,7 @@ export const ResumeStudio = () => {
                     </div>
 
                     {/* Upload Box (Left) */}
-                    <div className="flex-1 rounded-2xl border-2 border-dashed border-[#8b5cf6]/40 bg-[#0a0f25]/50 relative overflow-hidden group hover:border-[#8b5cf6] transition-colors flex flex-col items-center justify-center p-8 marching-ants-glow cursor-pointer h-64 shadow-[inset_0_0_20px_rgba(139,92,246,0.1)]">
+                    <div className="flex-1 rounded-2xl border-2 border-dashed border-[#C6A66B]/40 bg-[#15171D]/50 relative overflow-hidden group hover:border-[#C6A66B] transition-colors flex flex-col items-center justify-center p-8 marching-ants-glow cursor-pointer h-64 shadow-[inset_0_0_20px_rgba(139,92,246,0.1)]">
                         <input type="file" onChange={(e) => setFile(e.target.files?.[0] || null)} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-20" accept=".pdf,.docx" />
                         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:10px_10px]" />
 
@@ -73,12 +73,12 @@ export const ResumeStudio = () => {
                             {file ? 'Change File' : 'Choose File'} <Upload className="w-4 h-4" />
                         </button>
                         <div className="text-sm text-center font-medium relative z-10 max-w-[150px] truncate w-full">
-                            {file ? <span className="text-[#0ea5e9] glow-text-blue">{file.name}</span> : <span className="text-gray-400">Drop Resume File / PDF or DOCX format</span>}
+                            {file ? <span className="text-[#7796C9] glow-text-blue">{file.name}</span> : <span className="text-gray-400">Drop Resume File / PDF or DOCX format</span>}
                         </div>
                     </div>
 
                     {/* Job Description Box (Right) */}
-                    <div className="flex-1 rounded-2xl border border-white/10 bg-[#0a0f25]/80 p-6 flex flex-col shadow-[inset_0_0_20px_rgba(14,165,233,0.05)] h-64 z-20 relative">
+                    <div className="flex-1 rounded-2xl border border-white/10 bg-[#15171D]/80 p-6 flex flex-col shadow-[inset_0_0_20px_rgba(14,165,233,0.05)] h-64 z-20 relative">
                         <textarea
                             value={jd}
                             onChange={(e) => setJd(e.target.value)}
@@ -92,7 +92,7 @@ export const ResumeStudio = () => {
                 <button
                     onClick={handleAnalyze}
                     disabled={loading}
-                    className="w-full h-14 rounded-xl bg-gradient-to-r from-[#0ea5e9] to-[#8b5cf6] text-white font-semibold text-lg flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(139,92,246,0.5)] hover:shadow-[0_0_50px_rgba(139,92,246,0.8)] transition-shadow relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full h-14 rounded-xl bg-gradient-to-r from-[#7796C9] to-[#C6A66B] text-white font-semibold text-lg flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(139,92,246,0.5)] hover:shadow-[0_0_50px_rgba(139,92,246,0.8)] transition-shadow relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     <span className="relative z-10 flex items-center gap-2">
                         {loading ? <><Loader className="w-5 h-5 animate-spin" /> Processing Matrix...</> : <>Run AI Analysis <ArrowUpRight className="w-5 h-5" /></>}

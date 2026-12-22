@@ -40,7 +40,7 @@ export const AtsAnalysis = () => {
         <div className="flex flex-col h-full w-full max-w-7xl mx-auto gap-6 p-2 md:p-6 relative">
             {/* Header Area */}
             <div className="flex items-center gap-4 text-white glass-card px-6 h-16 rounded-xl flex-shrink-0">
-                <div className="flex items-center gap-2 text-[#0ea5e9]">
+                <div className="flex items-center gap-2 text-[#7796C9]">
                     <Search className="w-5 h-5" />
                     <span className="font-bold text-lg tracking-wider glow-text">ATS ANALYZE</span>
                 </div>
@@ -49,7 +49,7 @@ export const AtsAnalysis = () => {
             {/* Split Screen Layout */}
             <div className="flex-1 flex gap-8 items-stretch relative min-h-0">
                 {/* Center glowing line separator */}
-                <div className="absolute left-1/2 top-10 bottom-10 w-[2px] bg-gradient-to-b from-transparent via-[#8b5cf6]/50 to-transparent flex items-center justify-center -translate-x-1/2 pointer-events-none">
+                <div className="absolute left-1/2 top-10 bottom-10 w-[2px] bg-gradient-to-b from-transparent via-[#C6A66B]/50 to-transparent flex items-center justify-center -translate-x-1/2 pointer-events-none">
                     <div className="w-1 h-12 bg-white rounded-full shadow-[0_0_15px_rgba(139,92,246,1)]" />
                 </div>
 
@@ -57,10 +57,10 @@ export const AtsAnalysis = () => {
                 <div className="flex-1 glass-card rounded-2xl flex flex-col p-6 shadow-[0_0_30px_rgba(14,165,233,0.05)] border border-white/10 relative overflow-hidden z-10 w-1/2">
                     <div className="flex items-center justify-between mb-4 border-b border-white/10 pb-4">
                         <div className="flex items-center gap-2 text-white font-semibold">
-                            <FileText className="w-5 h-5 text-[#c084fc]" />
+                            <FileText className="w-5 h-5 text-[#5AC8A5]" />
                             RESUME ANALYSIS
                         </div>
-                        <div className="text-[#0ea5e9] opacity-70">
+                        <div className="text-[#7796C9] opacity-70">
                             {/* Scanning icon */}
                             {loading ? <Activity className="w-5 h-5 animate-spin" /> : <svg className="w-5 h-5 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                 <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
@@ -74,7 +74,7 @@ export const AtsAnalysis = () => {
                             <h2 className="text-xl font-bold mb-1 text-white">Target Job Extracted Knowledge Graph</h2>
                             <p className="mb-4 pb-2 border-b border-white/20">Semantic vector match intensity map</p>
 
-                            <h3 className="font-bold text-[#0ea5e9] mb-1">Semantic Clusters Detected</h3>
+                            <h3 className="font-bold text-[#7796C9] mb-1">Semantic Clusters Detected</h3>
                             <div className="mb-3 relative group">
                                 <strong>Technical Imperatives</strong> - Expected Alignment
                                 <ul className="list-disc pl-4 mt-1 opacity-80">
@@ -99,7 +99,7 @@ export const AtsAnalysis = () => {
                         </div>
 
                         {/* Legend */}
-                        <div className="absolute bottom-4 left-6 right-6 flex justify-between text-xs font-semibold text-gray-400 bg-[#040814]/80 px-4 py-2 rounded-lg border border-white/10">
+                        <div className="absolute bottom-4 left-6 right-6 flex justify-between text-xs font-semibold text-gray-400 bg-[#090A0D]/80 px-4 py-2 rounded-lg border border-white/10">
                             <span>Heatmap Intensity:</span>
                             <span className="text-orange-400">High (Orange)</span>
                             <span className="text-purple-400">Medium (Purple)</span>
@@ -113,7 +113,7 @@ export const AtsAnalysis = () => {
                     {/* Score Panel */}
                     <div className="glass-card rounded-2xl flex-1 flex flex-col items-center justify-center border border-white/10 shadow-[0_0_30px_rgba(14,165,233,0.1)] relative overflow-hidden">
                         {/* Huge glow behind score */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#0ea5e9]/20 blur-[60px] pointer-events-none rounded-full" />
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#7796C9]/20 blur-[60px] pointer-events-none rounded-full" />
 
                         {/* Circular Score display using SVG */}
                         <div className="relative w-64 h-32 overflow-hidden mb-6 flex justify-center">
@@ -122,8 +122,8 @@ export const AtsAnalysis = () => {
                                 <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gradientScore)" strokeWidth="15" strokeLinecap="round" strokeDasharray="251.2" strokeDashoffset={loading ? 251.2 : strokeDashoffset} className="drop-shadow-[0_0_10px_rgba(139,92,246,0.5)] transition-all duration-1000 ease-out" />
                                 <defs>
                                     <linearGradient id="gradientScore" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stopColor="#8b5cf6" />
-                                        <stop offset="100%" stopColor="#0ea5e9" />
+                                        <stop offset="0%" stopColor="#C6A66B" />
+                                        <stop offset="100%" stopColor="#7796C9" />
                                     </linearGradient>
                                 </defs>
                             </svg>
@@ -141,12 +141,12 @@ export const AtsAnalysis = () => {
                     {/* Missing Keywords */}
                     <div className="glass-card rounded-2xl flex-1 flex flex-col border border-white/10 p-6 relative">
                         {/* Line connecting panels */}
-                        <div className="absolute -top-6 left-1/2 w-[2px] h-6 bg-gradient-to-b from-[#0ea5e9] to-[#8b5cf6]" />
+                        <div className="absolute -top-6 left-1/2 w-[2px] h-6 bg-gradient-to-b from-[#7796C9] to-[#C6A66B]" />
 
                         <div className="flex items-center justify-between mb-4 border-b border-white/10 pb-4">
                             <div className="font-bold text-white uppercase tracking-wider">KEYWORD ANALYSIS</div>
                             <div className="bg-white/5 border border-white/10 px-3 py-1 rounded text-xs text-gray-300 font-medium text-right flex items-center gap-2">
-                                <Search className="w-3 h-3 text-[#0ea5e9]" /> Keywords Found: {scan?.matched_skills?.length || 0}/{keywords.length || 0}
+                                <Search className="w-3 h-3 text-[#7796C9]" /> Keywords Found: {scan?.matched_skills?.length || 0}/{keywords.length || 0}
                             </div>
                         </div>
 

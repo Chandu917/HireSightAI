@@ -16,10 +16,7 @@ const EXAMPLE_RESUME = 'Frontend projects with HTML, CSS, JavaScript, Git and re
 export function LogoMark({ size = 40 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="HireSight AI logo">
-      <rect width="64" height="64" rx="14" fill="#12362B"/>
-      <path d="M20 16v32M44 16v32" stroke="#F6F4EE" strokeWidth="7" strokeLinecap="round"/>
-      <path d="M20 36 44 27" stroke="#B9975B" strokeWidth="6" strokeLinecap="round"/>
-    </svg>
+      <rect width="64" height="64" rx="14" fill="#090A0D"/><path d="M19 15v34M45 15v34M19 32h26" stroke="#F2F2F0" strokeWidth="6" strokeLinecap="square"/><path d="M32 8v48" stroke="#C6A66B" strokeWidth="2.5"/><circle cx="32" cy="32" r="4" fill="#C6A66B"/></svg>
   )
 }
 
@@ -58,10 +55,10 @@ export function LandingPage({ onGetStarted }: { onGetStarted: () => void }) {
 
       <section className="hs-hero">
         <div className="hs-hero-copy">
-          <p className="hs-eyebrow">RESUME–ROLE MATCH REPORT</p>
-          <h1>Know why you<br/>weren’t <span>shortlisted.</span></h1>
+          <p className="hs-eyebrow">BLACKLABEL · CAREER INTELLIGENCE</p>
+          <h1>Your career.<br/><span>Without compromise.</span></h1>
           <p className="hs-lede">Paste your resume and the job description. HireSight shows the keywords you match, the requirements you’re missing, and the exact fixes to make before you apply.</p>
-          <div className="hs-actions"><a className="hs-btn hs-btn-lg" href="#check">Check my resume <ArrowRight size={17}/></a><a className="hs-btn hs-btn-ghost hs-btn-lg" href="#method">How the score works</a></div>
+          <div className="hs-actions"><a className="hs-btn hs-btn-lg" href="#check">Evaluate my resume <ArrowRight size={17}/></a><a className="hs-btn hs-btn-ghost hs-btn-lg" href="#method">How the score works</a></div>
           <p className="hs-micro">Runs in your browser · Nothing uploaded or stored · Keyword estimate, not a real ATS</p>
           <div className="hs-hero-proof">
             <div><strong>{result.matched.length} of {result.jdWords.length}</strong><span>requirements matched in sample</span></div>
