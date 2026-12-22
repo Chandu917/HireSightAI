@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import api from '../api/client';
 
 interface User {
     id?: string;
@@ -22,13 +21,31 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [user, setUser] = useState<User | null>(null);
+    // Synchronous init from localStorage: refresh/new tab stays signed in
+    // with no flash of landing/auth page.
+    const readStored = (): User | null => {
+        try {
+            const token = localStorage.getItem('token');
+            const storedUser = localStorage.getItem('user');
+            if (!token || !storedUser) return null;
+            const parsed = JSON.parse(storedUser);
+            return parsed && parsed.email ? parsed : null;
+        } catch { return null; }
+    };
+    const [user, setUser] = useState<User | null>(readStored);
 
     useEffect(() => {
-        const storedUser = localStorage.getItem('user');
-        if (storedUser) {
-            setUser(JSON.parse(storedUser));
-        }
+        // Cross-tab sync: login/logout in another tab applies here too.
+        const onStorage = (e: StorageEvent) => {
+            if (e.key === 'token' || e.key === 'user' || e.key === null) setUser(readStored());
+        };
+        const onAuthCleared = () => setUser(null);
+        window.addEventListener('storage', onStorage);
+        window.addEventListener('hs-auth-cleared', onAuthCleared);
+        return () => {
+            window.removeEventListener('storage', onStorage);
+            window.removeEventListener('hs-auth-cleared', onAuthCleared);
+        };
     }, []);
 
     const login = (token: string, userData: User) => {

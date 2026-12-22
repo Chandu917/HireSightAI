@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Eye, EyeOff, Lock, Mail, Zap, ArrowRight, Shield, User } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import api from '../api/client'
+import api, { apiConfigured } from '../api/client'
+import { demoLogin, demoSignup, demoResetPassword } from '../api/localAuth'
 
 // ── Floating recruitment particles in background ──────────────────────────────
 const FLOATERS = [
@@ -26,11 +27,11 @@ function RecruitmentBackground() {
             {/* Radial glow */}
             <div style={{
                 position: 'absolute', top: -200, left: -200, width: 700, height: 700, borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(99,102,241,0.08), transparent 70%)'
+                background: 'radial-gradient(circle, rgba(198,166,107,0.08), transparent 70%)'
             }} />
             <div style={{
                 position: 'absolute', bottom: -150, right: -100, width: 500, height: 500, borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(59,130,246,0.06), transparent 70%)'
+                background: 'radial-gradient(circle, rgba(198,166,107,0.06), transparent 70%)'
             }} />
 
             {/* Floating pills */}
@@ -92,30 +93,45 @@ export function AuthPage() {
         setSuccessMsg(null)
 
         try {
-            if (isLogin) {
-                // Login uses OAuth2PasswordRequestForm → must send as form-encoded
+            if (!apiConfigured) {
+                // No backend deployed/configured: clear local demo access.
+                // No email confirmation exists in this mode — signup gives
+                // immediate access, login verifies the same browser account.
+                const user = isLogin
+                    ? await demoLogin(email, password)
+                    : await demoSignup(email, password, fullName)
+                login('demo-local', user)
+                return
+            }
+            const doLogin = async () => {
                 const formData = new URLSearchParams()
-                formData.append('username', email)
+                formData.append('username', email.trim().toLowerCase())
                 formData.append('password', password)
                 const res = await api.post('/auth/login', formData, {
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
                 })
-                login(res.data.access_token, { email })
+                login(res.data.access_token, { email: email.trim().toLowerCase(), full_name: fullName || undefined })
+            }
+            if (isLogin) {
+                await doLogin()
             } else {
-                // Signup uses JSON
                 await api.post('/auth/signup', {
-                    email,
+                    email: email.trim().toLowerCase(),
                     password,
                     full_name: fullName || email.split('@')[0]
                 })
-                setSuccessMsg('Account created! Please sign in.')
-                setIsLogin(true)
-                setEmail('')
-                setPassword('')
-                setFullName('')
+                // Backend sends no confirmation email — sign in immediately
+                // instead of leaving the new account with no access.
+                await doLogin()
             }
         } catch (err: any) {
-            setError(err.response?.data?.detail || 'Authentication failed. Please try again.')
+            setError(
+                err.response?.data?.detail ||
+                (err.code === 'ERR_NETWORK' || !err.response && err.request
+                    ? 'Cannot reach the HireSight server. Please try again shortly.'
+                    : err.message) ||
+                'Authentication failed. Please try again.'
+            )
         } finally {
             setLoading(false)
         }
@@ -159,8 +175,8 @@ export function AuthPage() {
                     placeholder={placeholder}
                     onFocus={e => {
                         const wrap = e.currentTarget.parentElement!
-                        wrap.style.borderColor = 'rgba(59,130,246,0.6)'
-                        wrap.style.boxShadow = '0 0 0 3px rgba(59,130,246,0.12)'
+                        wrap.style.borderColor = 'rgba(198,166,107,0.6)'
+                        wrap.style.boxShadow = '0 0 0 3px rgba(198,166,107,0.12)'
                     }}
                     onBlur={e => {
                         const wrap = e.currentTarget.parentElement!
@@ -179,7 +195,7 @@ export function AuthPage() {
 
     return (
         <div style={{
-            minHeight: '100vh', background: '#0B1220',
+            minHeight: '100vh', background: 'linear-gradient(90deg,#090A0D 0 45%,#15171D 45% 100%)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             position: 'relative', overflow: 'hidden', padding: '24px'
         }}>
@@ -190,7 +206,7 @@ export function AuthPage() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1] }}
                 style={{
-                    width: '100%', maxWidth: 420, position: 'relative', zIndex: 1,
+                    width: '100%', maxWidth: 460, position: 'relative', zIndex: 1,
                     background: 'rgba(255,255,255,0.045)',
                     backdropFilter: 'blur(32px)',
                     WebkitBackdropFilter: 'blur(32px)',
@@ -209,7 +225,7 @@ export function AuthPage() {
                     <span style={{ fontWeight: 700, fontSize: 16, color: '#fff' }}>
                         HireSight{' '}
                         <span style={{
-                            background: 'linear-gradient(135deg,#3B82F6,#6366F1)',
+                            background: 'linear-gradient(135deg,#C6A66B,#7796C9)',
                             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                             backgroundClip: 'text', letterSpacing: '0.04em'
                         }}>AI</span>
@@ -218,15 +234,15 @@ export function AuthPage() {
 
                 {/* Header */}
                 <div style={{ marginBottom: 28 }}>
-                    <p style={{ fontSize: 11, fontWeight: 700, color: '#60A5FA', textTransform: 'uppercase', letterSpacing: '0.09em', marginBottom: 8 }}>
-                        {isLogin ? 'Welcome back' : 'Get started free'}
+                    <p style={{ fontSize: 11, fontWeight: 700, color: '#C6A66B', textTransform: 'uppercase', letterSpacing: '0.09em', marginBottom: 8 }}>
+                        {isLogin ? 'BLACKLABEL · Welcome back' : 'Get started free'}
                     </p>
                     <h2 style={{ fontSize: 26, fontWeight: 900, lineHeight: 1.15, color: '#fff', marginBottom: 10, letterSpacing: -0.5 }}>
-                        {isLogin ? 'Access Your AI Career Dashboard' : 'Create Your Account'}
+                        {isLogin ? 'A clearer perspective begins here' : 'Create Your Account'}
                     </h2>
                     <p style={{ fontSize: 14, color: '#64748b', lineHeight: 1.55 }}>
                         {isLogin
-                            ? 'Sign in to continue your ATS analysis and resume insights.'
+                            ? 'Sign in to your private career intelligence workspace.'
                             : 'Start analyzing your resume against any job in seconds.'}
                     </p>
                 </div>
@@ -244,9 +260,9 @@ export function AuthPage() {
                                 style={{
                                     flex: 1, padding: '9px 0', borderRadius: 9, fontSize: 13, fontWeight: 700,
                                     border: 'none', cursor: 'pointer', fontFamily: 'inherit',
-                                    background: active ? 'linear-gradient(135deg,#2563EB,#4F46E5)' : 'transparent',
+                                    background: active ? 'linear-gradient(135deg,#C6A66B,#8A6D3B)' : 'transparent',
                                     color: active ? '#fff' : '#64748b',
-                                    boxShadow: active ? '0 0 16px rgba(59,130,246,0.3)' : 'none',
+                                    boxShadow: active ? '0 0 16px rgba(198,166,107,0.3)' : 'none',
                                     transition: 'all 0.25s ease'
                                 }}>
                                 {label}
@@ -291,8 +307,8 @@ export function AuthPage() {
                                     placeholder="you@example.com"
                                     onFocus={e => {
                                         const wrap = e.currentTarget.parentElement!
-                                        wrap.style.borderColor = 'rgba(59,130,246,0.6)'
-                                        wrap.style.boxShadow = '0 0 0 3px rgba(59,130,246,0.12)'
+                                        wrap.style.borderColor = 'rgba(198,166,107,0.6)'
+                                        wrap.style.boxShadow = '0 0 0 3px rgba(198,166,107,0.12)'
                                     }}
                                     onBlur={e => {
                                         const wrap = e.currentTarget.parentElement!
@@ -331,8 +347,8 @@ export function AuthPage() {
                                     placeholder="••••••••"
                                     onFocus={e => {
                                         const wrap = e.currentTarget.parentElement!
-                                        wrap.style.borderColor = 'rgba(59,130,246,0.6)'
-                                        wrap.style.boxShadow = '0 0 0 3px rgba(59,130,246,0.12)'
+                                        wrap.style.borderColor = 'rgba(198,166,107,0.6)'
+                                        wrap.style.boxShadow = '0 0 0 3px rgba(198,166,107,0.12)'
                                     }}
                                     onBlur={e => {
                                         const wrap = e.currentTarget.parentElement!
@@ -357,7 +373,7 @@ export function AuthPage() {
 
                         {isLogin && (
                             <div style={{ textAlign: 'right', marginTop: -12, marginBottom: 20 }}>
-                                <a href="#" style={{ fontSize: 12, color: '#60A5FA', textDecoration: 'none', fontWeight: 500 }}
+                                <a href="#" onClick={e => { e.preventDefault(); setError('Demo workspace: type a new password above, sign in, then use "Reset demo password & sign in".'); }} style={{ fontSize: 12, color: '#C6A66B', textDecoration: 'none', fontWeight: 500 }}
                                     onMouseEnter={e => (e.currentTarget.style.opacity = '0.75')}
                                     onMouseLeave={e => (e.currentTarget.style.opacity = '1')}>
                                     Forgot password?
@@ -375,22 +391,29 @@ export function AuthPage() {
 
                         {/* Error */}
                         {error && (
-                            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                                style={{ color: '#F87171', fontSize: 13, marginBottom: 14, textAlign: 'center' }}>
-                                {error}
-                            </motion.p>
+                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                                style={{ marginBottom: 14, textAlign: 'center' }}>
+                                <p style={{ color: '#F87171', fontSize: 13 }}>{error}</p>
+                                {!apiConfigured && isLogin && email && password && (
+                                    <button type="button"
+                                        onClick={async () => { const user = await demoResetPassword(email, password); login('demo-local', user); }}
+                                        style={{ marginTop: 8, background: 'none', border: '1px solid rgba(198,166,107,0.5)', borderRadius: 9999, padding: '6px 14px', color: '#C6A66B', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12 }}>
+                                        Reset demo password &amp; sign in
+                                    </button>
+                                )}
+                            </motion.div>
                         )}
 
                         {/* Submit */}
                         <motion.button type="submit" disabled={loading}
-                            whileHover={{ scale: 1.03, boxShadow: '0 0 50px rgba(59,130,246,0.65)' }}
+                            whileHover={{ scale: 1.03, boxShadow: '0 0 50px rgba(198,166,107,0.65)' }}
                             whileTap={{ scale: 0.97 }}
                             style={{
                                 width: '100%', padding: '14px 0', borderRadius: 12, marginTop: 4,
-                                background: 'linear-gradient(135deg,#2563EB,#4F46E5)',
+                                background: 'linear-gradient(135deg,#C6A66B,#8A6D3B)',
                                 color: '#fff', fontSize: 15, fontWeight: 800,
                                 border: 'none', cursor: loading ? 'default' : 'pointer', fontFamily: 'inherit',
-                                boxShadow: '0 0 28px rgba(59,130,246,0.4)',
+                                boxShadow: '0 0 28px rgba(198,166,107,0.4)',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                                 opacity: loading ? 0.75 : 1, transition: 'opacity 0.2s'
                             }}>
@@ -416,10 +439,17 @@ export function AuthPage() {
                 <p style={{ marginTop: 28, textAlign: 'center', fontSize: 13, color: '#64748b' }}>
                     {isLogin ? "Don't have an account? " : 'Already have an account? '}
                     <button type="button" onClick={() => switchMode(!isLogin)}
-                        style={{ background: 'none', border: 'none', color: '#60A5FA', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13 }}>
+                        style={{ background: 'none', border: 'none', color: '#C6A66B', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13 }}>
                         {isLogin ? 'Create one' : 'Sign in'}
                     </button>
                 </p>
+
+                {!apiConfigured && (
+                    <p style={{ marginTop: 16, textAlign: 'center', fontSize: 12, color: '#C6A66B', lineHeight: 1.5 }}>
+                        Demo workspace: account is saved in this browser only.
+                        No confirmation email — sign in or sign up and you are in immediately. You stay signed in across refresh and tabs.
+                    </p>
+                )}
 
                 {/* Security note */}
                 <p style={{ marginTop: 20, textAlign: 'center', fontSize: 11, color: '#334155', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 5 }}>

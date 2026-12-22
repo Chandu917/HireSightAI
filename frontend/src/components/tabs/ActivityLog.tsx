@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { User, Brain, Activity } from 'lucide-react';
 import { ResponsiveContainer, AreaChart, Area } from 'recharts';
-import api from '../../api/client';
+import api, { isDemoMode } from '../../api/client';
+import { loadDemoScans } from '../../api/demoScans';
 import { toastBus } from '../Toast';
 
-const SmallLineGraph = ({ color = '#0ea5e9', score = 50 }) => {
+const SmallLineGraph = ({ color = '#7796C9', score = 50 }) => {
     // Generate some dynamic looking chart data ending at 'score'
     const chartData = Array.from({ length: 8 }).map((_, i) => ({
-        val: i === 7 ? score : Math.max(0, score - 30 + Math.random() * 30)
+        val: Math.round((score * i) / 7)
     }));
     return (
         <div className="w-24 h-8 mt-1">
@@ -19,7 +20,7 @@ const SmallLineGraph = ({ color = '#0ea5e9', score = 50 }) => {
                             <stop offset="95%" stopColor={color} stopOpacity={0} />
                         </linearGradient>
                     </defs>
-                    <Area type="monotone" dataKey="val" stroke={color} strokeWidth={2} fill={`url(#grad-${color})`} />
+                    <Area isAnimationActive={false} type="monotone" dataKey="val" stroke={color} strokeWidth={2} fill={`url(#grad-${color})`} />
                 </AreaChart>
             </ResponsiveContainer>
         </div>
@@ -32,12 +33,12 @@ export const ActivityLog = () => {
 
     useEffect(() => {
         const fetchScans = async () => {
+            if (isDemoMode()) { setScans(loadDemoScans()); setLoading(false); return; }
             try {
                 const res = await api.get('/scans');
                 setScans(res.data);
             } catch (err) {
                 console.error(err);
-                toastBus.error("Failed to fetch activity log");
             } finally {
                 setLoading(false);
             }
@@ -53,12 +54,12 @@ export const ActivityLog = () => {
                 backgroundImage: `linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)`,
                 backgroundSize: '40px 40px'
             }} />
-            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#14b8a6]/20 rounded-full blur-[150px] pointer-events-none z-0" />
+            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#5AC8A5]/20 rounded-full blur-[150px] pointer-events-none z-0" />
 
             {/* Central Timeline Line */}
             <div className="absolute top-0 bottom-0 left-1/2 w-[1px] bg-white/10 z-0">
                 {/* Glowing dot moving (CSS simulation) */}
-                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-1.5 h-12 bg-gradient-to-b from-transparent via-[#14b8a6] to-transparent rounded-full animate-pulse blur-[1px] shadow-[0_0_15px_rgba(20,184,166,1)]" />
+                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-1.5 h-12 bg-gradient-to-b from-transparent via-[#5AC8A5] to-transparent rounded-full animate-pulse blur-[1px] shadow-[0_0_15px_rgba(90,200,165,1)]" />
             </div>
 
             <div className="relative z-10 w-full flex flex-col gap-12 mt-10">
@@ -70,7 +71,7 @@ export const ActivityLog = () => {
                     return (
                         <div key={idx} className={`w-full flex ${isLeft ? 'justify-start' : 'justify-end'}`}>
                             <div className={`w-[calc(50%-40px)] flex ${isLeft ? 'justify-end' : 'justify-start'}`}>
-                                <div className="glass-card rounded-2xl p-4 border border-white/5 w-64 shadow-[0_0_20px_rgba(20,184,166,0.1)] hover:shadow-[0_0_30px_rgba(20,184,166,0.3)] transition-shadow">
+                                <div className="glass-card rounded-2xl p-4 border border-white/5 w-64 shadow-[0_0_20px_rgba(90,200,165,0.1)] hover:shadow-[0_0_30px_rgba(90,200,165,0.3)] transition-shadow">
                                     <div className="flex justify-between items-start mb-2">
                                         <div className="flex-1 truncate pr-2">
                                             <h4 className="text-white font-bold text-sm truncate" title={scan.job_role}>{scan.job_role || 'Candidate Review'}</h4>
@@ -85,7 +86,7 @@ export const ActivityLog = () => {
                                             <p className="text-[10px] text-gray-400 tracking-wide mb-1">Match Score</p>
                                             <h3 className="text-2xl font-black text-white glow-text tracking-tighter">{scan.overall_score}%</h3>
                                         </div>
-                                        <SmallLineGraph color="#14b8a6" score={scan.overall_score} />
+                                        <SmallLineGraph color="#5AC8A5" score={scan.overall_score} />
                                     </div>
                                 </div>
                             </div>
