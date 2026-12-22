@@ -5,6 +5,10 @@ import axios from 'axios';
 // back to a clearly-labelled local demo workspace instead.
 export const API_URL: string | undefined = import.meta.env.VITE_API_URL || undefined;
 export const apiConfigured = Boolean(API_URL);
+// Demo workspace = no backend configured OR signed in with a local demo
+// account. In demo mode inner pages must use local data only: no backend
+// calls, no "Failed to fetch" toasts.
+export const isDemoMode = () => !apiConfigured || localStorage.getItem('token') === 'demo-local';
 
 const api = axios.create({ baseURL: API_URL || 'http://localhost:8000', timeout: 15000 });
 

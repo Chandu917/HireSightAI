@@ -33,3 +33,13 @@ export async function demoLogin(email: string, password: string) {
     if ((await hash(acct.salt, password)) !== acct.hash) throw new Error('Incorrect email or password.');
     return { email: acct.email, full_name: acct.full_name };
 }
+
+export async function demoChangePassword(email: string, current: string, next: string) {
+    const e = email.trim().toLowerCase();
+    const accounts = load();
+    const acct = accounts.find(a => a.email === e);
+    if (!acct) throw new Error('No demo account for this email in this browser.');
+    if ((await hash(acct.salt, current)) !== acct.hash) throw new Error('Current password is incorrect.');
+    acct.hash = await hash(acct.salt, next);
+    save(accounts);
+}

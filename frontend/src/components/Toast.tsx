@@ -38,14 +38,14 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
                             initial={{ opacity: 0, x: 100, scale: 0.9 }}
                             animate={{ opacity: 1, x: 0, scale: 1 }}
                             exit={{ opacity: 0, x: 100, scale: 0.9 }}
-                            className="glass-card p-4 rounded-2xl flex items-center gap-4 shadow-3d-heavy pointer-events-auto border-l-4 border-l-blue-500"
+                            className="glass-card p-4 rounded-2xl flex items-center gap-4 shadow-3d-heavy pointer-events-auto border-l-4 border-l-[#C6A66B]"
                             style={{
-                                borderLeftColor: toast.type === 'success' ? '#10b981' : toast.type === 'error' ? '#ef4444' : '#3b82f6'
+                                borderLeftColor: toast.type === 'success' ? '#10b981' : toast.type === 'error' ? '#ef4444' : '#C6A66B'
                             }}
                         >
                             {toast.type === 'success' && <CheckCircle className="text-emerald-500 shrink-0" />}
                             {toast.type === 'error' && <AlertCircle className="text-red-500 shrink-0" />}
-                            {toast.type === 'info' && <Info className="text-blue-500 shrink-0" />}
+                            {toast.type === 'info' && <Info className="text-[#7796C9] shrink-0" />}
 
                             <p className="text-sm font-medium text-white/90">{toast.message}</p>
 

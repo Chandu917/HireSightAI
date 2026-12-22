@@ -4,7 +4,7 @@ import { toastBus } from '../Toast'; // Assuming you have this defined as in oth
 
 export const CareerChat = () => {
     const [messages, setMessages] = useState([
-        { role: 'ai', text: 'Analyzing candidate profiles and market data... How can I assist you with your career progression or hiring needs today?' }
+        { role: 'ai', text: 'Demo workspace chat — no AI backend is connected yet, so I will not invent advice. Run Resume Studio for a real keyword check.' }
     ]);
     const [input, setInput] = useState('');
     const [isTyping, setIsTyping] = useState(false);
@@ -25,20 +25,10 @@ export const CareerChat = () => {
         setInput('');
         setIsTyping(true);
 
-        // Mock AI Response
         setTimeout(() => {
-            const aiResponses = [
-                "Based on the latest neural extraction, I recommend emphasizing your cloud architecture skills more prominently.",
-                "I've analyzed the job market. Fintech roles currently prioritize Python and system design. Let's optimize your summary.",
-                "That's a great question. ATS systems scan for exact keyword matches. I suggest incorporating 'Agile Methodology'.",
-                "Processing... Your structural format looks good, but your executive summary could be stronger.",
-                "I can certainly help with that. Let's initiate a full semantic review of your recent experiences."
-            ];
-            const randomReply = aiResponses[Math.floor(Math.random() * aiResponses.length)];
-
-            setMessages(prev => [...prev, { role: 'ai', text: randomReply }]);
+            setMessages(prev => [...prev, { role: 'ai', text: 'Demo mode: chat answers are not connected to an AI backend yet. Your Resume Studio keyword check is real and saved in this browser — start there, then tailor only keywords you can demonstrate.' }]);
             setIsTyping(false);
-        }, 1500);
+        }, 600);
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -59,7 +49,7 @@ export const CareerChat = () => {
                 {/* Header */}
                 <div className="flex items-center justify-between p-4 border-b border-white/5">
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#7796C9] to-[#C6A66B] flex items-center justify-center shadow-[0_0_15px_rgba(14,165,233,0.4)]">
+                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#7796C9] to-[#C6A66B] flex items-center justify-center shadow-[0_0_15px_rgba(198,166,107,0.4)]">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                                 <polyline points="2 17 12 22 22 17"></polyline>
@@ -83,7 +73,7 @@ export const CareerChat = () => {
 
                     <div className="flex flex-col gap-4">
                         {messages.map((msg, i) => (
-                            <div key={i} className={`glass-card rounded-xl p-4 border relative ${msg.role === 'ai' ? 'border-[#7796C9]/40 bg-[#7796C9]/5 shadow-[inset_0_0_20px_rgba(14,165,233,0.1)]' : 'border-[#C6A66B]/40 bg-[#C6A66B]/5 shadow-[inset_0_0_20px_rgba(139,92,246,0.1)] self-end max-w-[85%]'}`}>
+                            <div key={i} className={`glass-card rounded-xl p-4 border relative ${msg.role === 'ai' ? 'border-[#7796C9]/40 bg-[#7796C9]/5 shadow-[inset_0_0_20px_rgba(198,166,107,0.1)]' : 'border-[#C6A66B]/40 bg-[#C6A66B]/5 shadow-[inset_0_0_20px_rgba(198,166,107,0.1)] self-end max-w-[85%]'}`}>
                                 {msg.role === 'ai' && <div className="absolute -left-[1px] top-1/2 -translate-y-1/2 w-[2px] h-10 bg-[#7796C9] rounded-r-full shadow-[0_0_10px_#7796C9]" />}
                                 {msg.role === 'user' && <div className="absolute -right-[1px] top-1/2 -translate-y-1/2 w-[2px] h-10 bg-[#C6A66B] rounded-l-full shadow-[0_0_10px_#C6A66B]" />}
 
@@ -97,7 +87,7 @@ export const CareerChat = () => {
                         ))}
 
                         {isTyping && (
-                            <div className="glass-card rounded-xl p-4 border border-[#7796C9]/40 bg-[#7796C9]/5 shadow-[inset_0_0_20px_rgba(14,165,233,0.1)] relative max-w-[85%] self-start flex items-center gap-2">
+                            <div className="glass-card rounded-xl p-4 border border-[#7796C9]/40 bg-[#7796C9]/5 shadow-[inset_0_0_20px_rgba(198,166,107,0.1)] relative max-w-[85%] self-start flex items-center gap-2">
                                 <div className="absolute -left-[1px] top-1/2 -translate-y-1/2 w-[2px] h-10 bg-[#7796C9] rounded-r-full shadow-[0_0_10px_#7796C9]" />
                                 <span className="text-[#7796C9] font-bold text-xs uppercase">HIRESIGHT AI:</span>
                                 <Loader className="w-4 h-4 text-[#7796C9] animate-spin" />

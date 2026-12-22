@@ -23,7 +23,7 @@ function AuthenticatedApp() {
     }, []);
 
     return (
-        <div className="app-shell">
+        <div className="app-shell bl-shell">
             <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
             <div className="main-content-wrapper">
                 <Navbar onNavigate={setActiveTab} activeTab={activeTab} />

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { User, Briefcase, Linkedin } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import api from '../api/client';
+import api, { isDemoMode } from '../api/client';
 import { toastBus } from './Toast';
 
 export const ProfilePage: React.FC = () => {
@@ -23,12 +23,18 @@ export const ProfilePage: React.FC = () => {
         e.preventDefault();
         setLoading(true);
         try {
+            if (isDemoMode()) {
+                const token = localStorage.getItem('token');
+                if (token) login(token, { ...user, ...formData });
+                toastBus.success('Profile saved in this demo workspace.');
+                return;
+            }
             const res = await api.put('/users/update', formData);
             const token = localStorage.getItem('token');
             if (token) login(token, res.data);
             toastBus.success('Identity profile updated.');
         } catch {
-            toastBus.error('Failed to resolve update.');
+            toastBus.error('Profile could not be saved. Try again.');
         } finally {
             setLoading(false);
         }
@@ -45,7 +51,7 @@ export const ProfilePage: React.FC = () => {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="page-container space-y-8">
             <div className="mb-6">
                 <h1 className="text-2xl font-bold tracking-tight text-white mb-2">Account Identity</h1>
-                <p className="text-sm font-medium text-slate-400">Manage your system credentials and target career parameters.</p>
+                <p className="text-sm font-medium text-[#9AA0AE]">Manage your system credentials and target career parameters.</p>
             </div>
 
             <form onSubmit={handleSave} className="grid grid-cols-1 md:grid-cols-12 gap-8">
@@ -53,11 +59,11 @@ export const ProfilePage: React.FC = () => {
                 {/* Left Column: Avatar & Summary */}
                 <div className="md:col-span-4 space-y-6">
                     <div className="card p-8 text-center flex flex-col items-center">
-                        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-2xl font-bold text-white mb-4 border-2 border-indigo-400/20 shadow-glow">
+                        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#C6A66B] to-[#7796C9] flex items-center justify-center text-2xl font-bold text-white mb-4 border-2 border-[#C6A66B]/30 shadow-glow">
                             {initials}
                         </div>
                         <h2 className="text-lg font-bold text-white truncate max-w-full">{user?.full_name || user?.email?.split('@')[0]}</h2>
-                        <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mt-1">{user?.target_role || 'User Profile'}</p>
+                        <p className="text-xs font-semibold text-[#9AA0AE] uppercase tracking-widest mt-1">{user?.target_role || 'User Profile'}</p>
                     </div>
                 </div>
 
@@ -69,7 +75,7 @@ export const ProfilePage: React.FC = () => {
                         <div className="space-y-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Full Legal Name</label>
+                                    <label className="text-[11px] font-bold text-[#9AA0AE] uppercase tracking-widest">Full Legal Name</label>
                                     <input
                                         type="text"
                                         value={formData.full_name}
@@ -79,7 +85,7 @@ export const ProfilePage: React.FC = () => {
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">System Email</label>
+                                    <label className="text-[11px] font-bold text-[#9AA0AE] uppercase tracking-widest">System Email</label>
                                     <input
                                         type="email"
                                         value={user?.email || ''}
@@ -92,7 +98,7 @@ export const ProfilePage: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Target Designation</label>
+                                    <label className="text-[11px] font-bold text-[#9AA0AE] uppercase tracking-widest">Target Designation</label>
                                     <input
                                         type="text"
                                         value={formData.target_role}
@@ -102,7 +108,7 @@ export const ProfilePage: React.FC = () => {
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Seniority Matrix</label>
+                                    <label className="text-[11px] font-bold text-[#9AA0AE] uppercase tracking-widest">Seniority Matrix</label>
                                     <select
                                         value={formData.experience_level}
                                         onChange={handleChange('experience_level')}
@@ -117,7 +123,7 @@ export const ProfilePage: React.FC = () => {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Professional Graph (LinkedIn)</label>
+                                <label className="text-[11px] font-bold text-[#9AA0AE] uppercase tracking-widest">Professional Graph (LinkedIn)</label>
                                 <input
                                     type="text"
                                     value={formData.linkedin}

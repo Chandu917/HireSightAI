@@ -9,7 +9,7 @@ export const StructuralOptimization = () => {
 
     const handleOptimize = () => {
         setIsOptimizing(true);
-        toastBus.success("Initiating neural structural analysis...");
+        toastBus.success("Previewing layout...");
 
         // Animate slider up to 98%
         let current = 45;
@@ -70,7 +70,7 @@ export const StructuralOptimization = () => {
                             <p className="mt-1"><b className="text-gray-200">High School</b><br />University, 2023</p>
 
                             <h3 className="font-bold text-gray-300 mb-1 border-b border-gray-600 pb-1 mt-4">Summary</h3>
-                            <p className="mt-1 text-justify">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                            <p className="mt-1 text-justify">Sample layout preview only — your real resume text is never invented here. Paste it in Resume Studio for a keyword check.</p>
                         </div>
                     </div>
                 </div>
@@ -80,7 +80,7 @@ export const StructuralOptimization = () => {
                     <div className="w-12 h-[300px] glass-card rounded-full flex flex-col items-center py-4 border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.5)] bg-[#090A0D] overflow-hidden">
                         <div className="w-1.5 flex-1 bg-white/10 rounded-full relative">
                             {/* Inner active track */}
-                            <div className="absolute bottom-0 w-full bg-gradient-to-t from-[#C6A66B] to-[#7796C9] rounded-full shadow-[0_0_15px_rgba(14,165,233,0.8)] transition-all ease-linear" style={{ height: `${optimizationLevel}%` }} />
+                            <div className="absolute bottom-0 w-full bg-gradient-to-t from-[#C6A66B] to-[#7796C9] rounded-full shadow-[0_0_15px_rgba(198,166,107,0.8)] transition-all ease-linear" style={{ height: `${optimizationLevel}%` }} />
                             {/* Slider Thumb */}
                             <div className="absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-white shadow-[0_0_15px_white] transition-all ease-linear" style={{ bottom: `calc(${optimizationLevel}% - 8px)` }} />
                         </div>
@@ -94,7 +94,7 @@ export const StructuralOptimization = () => {
                 <div className="flex-2 flex flex-col gap-4 flex-[1.5]">
                     <div className="flex justify-between items-center px-2">
                         <span className="text-lg font-bold text-white">After</span>
-                        <div className={`px-3 py-1 rounded-full text-xs font-medium tracking-wide transition-colors ${isOptimized ? 'bg-[#7796C9]/20 border border-[#7796C9]/50 text-[#7796C9] shadow-[0_0_15px_rgba(14,165,233,0.3)]' : 'bg-white/5 border border-white/10 text-gray-500'}`}>Optimized Layout</div>
+                        <div className={`px-3 py-1 rounded-full text-xs font-medium tracking-wide transition-colors ${isOptimized ? 'bg-[#7796C9]/20 border border-[#7796C9]/50 text-[#7796C9] shadow-[0_0_15px_rgba(198,166,107,0.3)]' : 'bg-white/5 border border-white/10 text-gray-500'}`}>Optimized Layout</div>
                     </div>
 
                     {/* The optimized layout cards */}
@@ -112,7 +112,7 @@ export const StructuralOptimization = () => {
 
                         <div>
                             <div className="text-sm font-bold text-white mb-2 tracking-wide px-2 mt-4">Experience</div>
-                            <div className="glass-card-neon p-4 rounded-xl border-[#7796C9] shadow-[0_0_30px_rgba(14,165,233,0.2)]">
+                            <div className="glass-card-neon p-4 rounded-xl border-[#7796C9] shadow-[0_0_30px_rgba(198,166,107,0.2)]">
                                 <h3 className="text-[#7796C9] text-xs font-bold mb-2 uppercase">Work Experience</h3>
                                 <ul className="text-xs text-white leading-relaxed space-y-2 list-disc pl-4 marker:text-[#7796C9]">
                                     <li><strong className="text-white">Spearheaded</strong> to project positive ecosystem development.</li>
@@ -137,28 +137,28 @@ export const StructuralOptimization = () => {
 
                 {/* Far Right Sidebar: Neural Suggestions */}
                 <div className="w-[280px] glass-card rounded-2xl p-5 border border-white/5 flex flex-col gap-4 shadow-xl">
-                    <h2 className="text-lg font-bold text-white glow-text mb-2">Neural<br />Suggestions</h2>
+                    <h2 className="text-lg font-bold text-white glow-text mb-2">Layout<br />Suggestions</h2>
 
-                    <div className={`glass-card rounded-xl p-4 border transition-all cursor-pointer group shadow-[inset_0_0_20px_rgba(14,165,233,0.05)] ${isOptimized ? 'border-[#7796C9]/50 bg-[#7796C9]/5' : 'border-[#7796C9]/20 hover:bg-white/5'}`}>
-                        <Brain className={`w-5 h-5 mb-2 transition-all ${isOptimized ? 'text-[#7796C9] drop-shadow-[0_0_8px_rgba(14,165,233,0.8)]' : 'text-gray-400 group-hover:text-[#7796C9]'}`} />
+                    <div className={`glass-card rounded-xl p-4 border transition-all cursor-pointer group shadow-[inset_0_0_20px_rgba(198,166,107,0.05)] ${isOptimized ? 'border-[#7796C9]/50 bg-[#7796C9]/5' : 'border-[#7796C9]/20 hover:bg-white/5'}`}>
+                        <Brain className={`w-5 h-5 mb-2 transition-all ${isOptimized ? 'text-[#7796C9] drop-shadow-[0_0_8px_rgba(198,166,107,0.8)]' : 'text-gray-400 group-hover:text-[#7796C9]'}`} />
                         <h4 className="text-xs font-bold text-white mb-1">Action Verbs</h4>
                         <p className="text-[10px] text-gray-400">Use stronger, results-oriented language.</p>
                     </div>
 
-                    <div className={`glass-card rounded-xl p-4 border transition-all cursor-pointer group shadow-[inset_0_0_20px_rgba(14,165,233,0.05)] ${isOptimized ? 'border-[#7796C9]/50 bg-[#7796C9]/5' : 'border-[#7796C9]/20 hover:bg-white/5'}`}>
-                        <Settings className={`w-5 h-5 mb-2 transition-all ${isOptimized ? 'text-[#7796C9] drop-shadow-[0_0_8px_rgba(14,165,233,0.8)]' : 'text-gray-400 group-hover:text-[#7796C9]'}`} />
+                    <div className={`glass-card rounded-xl p-4 border transition-all cursor-pointer group shadow-[inset_0_0_20px_rgba(198,166,107,0.05)] ${isOptimized ? 'border-[#7796C9]/50 bg-[#7796C9]/5' : 'border-[#7796C9]/20 hover:bg-white/5'}`}>
+                        <Settings className={`w-5 h-5 mb-2 transition-all ${isOptimized ? 'text-[#7796C9] drop-shadow-[0_0_8px_rgba(198,166,107,0.8)]' : 'text-gray-400 group-hover:text-[#7796C9]'}`} />
                         <h4 className="text-xs font-bold text-white mb-1">Quantify Achievements</h4>
                         <p className="text-[10px] text-gray-400">Add numbers and metrics to impact.</p>
                     </div>
 
-                    <div className={`glass-card rounded-xl p-4 border transition-all cursor-pointer group shadow-[inset_0_0_20px_rgba(14,165,233,0.05)] ${isOptimized ? 'border-[#7796C9]/50 bg-[#7796C9]/5' : 'border-[#7796C9]/20 hover:bg-white/5'}`}>
-                        <PlusCircle className={`w-5 h-5 mb-2 transition-all ${isOptimized ? 'text-[#7796C9] drop-shadow-[0_0_8px_rgba(14,165,233,0.8)]' : 'text-gray-400 group-hover:text-[#7796C9]'}`} />
+                    <div className={`glass-card rounded-xl p-4 border transition-all cursor-pointer group shadow-[inset_0_0_20px_rgba(198,166,107,0.05)] ${isOptimized ? 'border-[#7796C9]/50 bg-[#7796C9]/5' : 'border-[#7796C9]/20 hover:bg-white/5'}`}>
+                        <PlusCircle className={`w-5 h-5 mb-2 transition-all ${isOptimized ? 'text-[#7796C9] drop-shadow-[0_0_8px_rgba(198,166,107,0.8)]' : 'text-gray-400 group-hover:text-[#7796C9]'}`} />
                         <h4 className="text-xs font-bold text-white mb-1">Keyword Integration</h4>
                         <p className="text-[10px] text-gray-400">Align with job descriptions.</p>
                     </div>
 
-                    <div className={`glass-card rounded-xl p-4 border transition-all cursor-pointer group shadow-[inset_0_0_20px_rgba(14,165,233,0.05)] ${isOptimized ? 'border-[#7796C9]/50 bg-[#7796C9]/5' : 'border-[#7796C9]/20 hover:bg-white/5'}`}>
-                        <Mic className={`w-5 h-5 mb-2 transition-all ${isOptimized ? 'text-[#7796C9] drop-shadow-[0_0_8px_rgba(14,165,233,0.8)]' : 'text-gray-400 group-hover:text-[#7796C9]'}`} />
+                    <div className={`glass-card rounded-xl p-4 border transition-all cursor-pointer group shadow-[inset_0_0_20px_rgba(198,166,107,0.05)] ${isOptimized ? 'border-[#7796C9]/50 bg-[#7796C9]/5' : 'border-[#7796C9]/20 hover:bg-white/5'}`}>
+                        <Mic className={`w-5 h-5 mb-2 transition-all ${isOptimized ? 'text-[#7796C9] drop-shadow-[0_0_8px_rgba(198,166,107,0.8)]' : 'text-gray-400 group-hover:text-[#7796C9]'}`} />
                         <h4 className="text-xs font-bold text-white mb-1">Clarity & Conciseness</h4>
                         <p className="text-[10px] text-gray-400">Remove passive voice.</p>
                     </div>
@@ -172,7 +172,7 @@ export const StructuralOptimization = () => {
                     <button
                         onClick={handleOptimize}
                         disabled={isOptimizing}
-                        className="px-8 py-3 rounded-full bg-gradient-to-r from-[#7796C9] to-[#3b82f6] text-white font-bold text-sm shadow-[0_0_30px_rgba(14,165,233,0.6)] hover:shadow-[0_0_50px_rgba(14,165,233,0.8)] transition-all transform hover:-translate-y-1 relative overflow-hidden group border border-white/20 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                        className="px-8 py-3 rounded-full bg-gradient-to-r from-[#7796C9] to-[#C6A66B] text-white font-bold text-sm shadow-[0_0_30px_rgba(198,166,107,0.6)] hover:shadow-[0_0_50px_rgba(198,166,107,0.8)] transition-all transform hover:-translate-y-1 relative overflow-hidden group border border-white/20 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                     >
                         <span className="relative z-10 flex items-center gap-2">
                             {isOptimizing ? <Loader className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
